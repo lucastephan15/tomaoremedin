@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f8a7e" />
+  <title>TomaORemedin</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Toma<span>O</span>Remedin</h1>
+  </header>
+
+  <main id="app">
+
+    <!-- ===================== TELA: HOJE ===================== -->
+    <section class="tela" id="tela-hoje">
+      <p class="data-hoje" id="data-hoje"></p>
+
+      <div class="resumo-hoje" id="resumo-hoje" hidden>
+        <div class="resumo-hoje__circulo" id="resumo-circulo">0%</div>
+        <div class="resumo-hoje__texto" id="resumo-texto"></div>
+      </div>
+
+      <ul class="lista-doses" id="lista-doses"></ul>
+      <p class="vazio" id="vazio-doses">
+        Você ainda não cadastrou remédios.<br/>
+        Vá em <strong>💊 Remédios</strong> para adicionar.
+      </p>
+    </section>
+
+    <!-- ===================== TELA: REMÉDIOS ===================== -->
+    <section class="tela" id="tela-lembretes" hidden>
+      <div class="aviso-permissao" id="aviso-permissao" hidden>
+        <p>🔔 Para receber os lembretes, toque para permitir as notificações.</p>
+        <button class="btn-secundario" id="btn-permitir">Permitir notificações</button>
+      </div>
+
+      <h2 class="titulo-secao">Meus remédios</h2>
+      <ul class="lista-meds" id="lista-meds"></ul>
+      <p class="vazio" id="vazio-meds">Nenhum remédio cadastrado ainda.<br/>Toque em <strong>+ Adicionar remédio</strong>.</p>
+
+      <button class="btn-principal" id="btn-add-med">+ Adicionar remédio</button>
+      <button class="btn-secundario" id="btn-testar-notif">Testar uma notificação agora</button>
+    </section>
+
+    <!-- ===================== TELA: SAÚDE (registro) ===================== -->
+    <section class="tela" id="tela-registro" hidden>
+      <div class="abas-registro">
+        <button class="aba-reg ativa" data-tipo="pressao">Pressão</button>
+        <button class="aba-reg" data-tipo="glicemia">Glicemia</button>
+      </div>
+
+      <div class="grafico-wrap">
+        <canvas id="grafico" width="600" height="240"></canvas>
+      </div>
+
+      <button class="btn-principal" id="btn-add-registro">+ Registrar agora</button>
+
+      <h2 class="titulo-secao">Histórico</h2>
+      <ul class="lista-registros" id="lista-registros"></ul>
+      <p class="vazio" id="vazio-registros">Nenhum registro ainda.</p>
+    </section>
+
+    <!-- ===================== TELA: PAINEL ===================== -->
+    <section class="tela" id="tela-painel" hidden>
+      <h2 class="titulo-secao">Adesão dos últimos 14 dias</h2>
+      <div class="kpi">
+        <div class="kpi__num" id="kpi-adesao">—</div>
+        <div class="kpi__leg">das doses tomadas</div>
+      </div>
+      <div class="grafico-wrap">
+        <canvas id="grafico-adesao" width="600" height="180"></canvas>
+        <p class="grafico-titulo">Adesão por dia (%)</p>
+      </div>
+
+      <div class="seletor-metrica">
+        <button class="aba-reg ativa" data-metrica="pressao">Pressão</button>
+        <button class="aba-reg" data-metrica="glicemia">Glicemia</button>
+      </div>
+      <div class="grafico-wrap">
+        <canvas id="grafico-metrica" width="600" height="180"></canvas>
+        <p class="grafico-titulo" id="metrica-titulo">Pressão por dia</p>
+      </div>
+
+      <div class="insight" id="insight">
+        <h3>🔎 O que os dados sugerem</h3>
+        <p id="insight-texto">Registre algumas doses e medições para o painel começar a comparar.</p>
+        <p class="insight-aviso">Isto é uma visualização exploratória, não uma prova estatística. Para a IC, sirva como hipótese a investigar.</p>
+      </div>
+
+      <div class="demo-box">
+        <p>🧪 <strong>Modo demonstração</strong> — preencha 14 dias de dados fictícios para ver o painel funcionando numa apresentação.</p>
+        <button class="btn-secundario" id="btn-demo-seed">Preencher com dados de exemplo</button>
+        <button class="btn-secundario" id="btn-demo-clear">Limpar todos os dados</button>
+      </div>
+    </section>
+
+    <!-- ===================== TELA: INFORMAÇÕES ===================== -->
+    <section class="tela" id="tela-info" hidden>
+      <article class="card-info" data-aberto="true">
+        <button class="card-info__cabeca" aria-expanded="true">
+          <span>😵‍💫 Esqueci de tomar — e agora?</span><span class="seta">⌄</span>
+        </button>
+        <div class="card-info__corpo">
+          <p><strong>A regra mais importante: não dobre a dose.</strong> Tomar dois comprimidos juntos para "compensar" pode ser perigoso e baixar demais a pressão ou o açúcar.</p>
+          <ul>
+            <li>Lembrou <strong>logo depois</strong> do horário? Pode tomar normalmente.</li>
+            <li>Já está <strong>perto do próximo horário</strong>? Pule a dose esquecida e siga a rotina.</li>
+            <li>Na dúvida, ligue para a equipe de saúde ou a farmácia antes de tomar.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card-info">
+        <button class="card-info__cabeca" aria-expanded="false">
+          <span>❤️ Por que tomar certinho importa</span><span class="seta">⌄</span>
+        </button>
+        <div class="card-info__corpo">
+          <p>A pressão alta e o açúcar alto quase nunca doem — mas, com o tempo, vão desgastando o corpo por dentro.</p>
+          <p>Tomar o remédio todo dia, no horário, ajuda a proteger:</p>
+          <ul><li>❤️ o <strong>coração</strong></li><li>🧠 o <strong>cérebro</strong> (evita derrame)</li><li>🫘 os <strong>rins</strong></li><li>👁️ a <strong>visão</strong></li></ul>
+        </div>
+      </article>
+
+      <article class="card-info">
+        <button class="card-info__cabeca" aria-expanded="false">
+          <span>⏰ Dicas para não esquecer</span><span class="seta">⌄</span>
+        </button>
+        <div class="card-info__corpo">
+          <ul>
+            <li>Junte o remédio a um hábito que você já tem: o café da manhã, escovar os dentes.</li>
+            <li>Deixe a cartela num lugar visível (mas longe de crianças).</li>
+            <li>Use os lembretes deste app. 🔔</li>
+            <li>Use uma caixinha organizadora de comprimidos por dia da semana.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card-info">
+        <button class="card-info__cabeca" aria-expanded="false">
+          <span>🚫 Mitos que atrapalham</span><span class="seta">⌄</span>
+        </button>
+        <div class="card-info__corpo">
+          <p><strong>"Estou me sentindo bem, posso parar."</strong><br/>Não. A pressão e o açúcar voltam a subir sem você sentir.</p>
+          <p><strong>"O açúcar deu normal hoje, não preciso medir mais."</strong><br/>O acompanhamento contínuo é o que mantém o controle.</p>
+          <p><strong>"Remédio natural substitui o do médico."</strong><br/>Nunca troque sem falar com seu médico.</p>
+        </div>
+      </article>
+
+      <p class="aviso-medico">⚕️ Estas informações são educativas e <strong>não substituem</strong> a orientação do seu médico ou da equipe de saúde.</p>
+      <p class="placeholder-nota">📝 <em>Conteúdo em rascunho — a ser revisado e validado pela orientadora.</em></p>
+    </section>
+
+  </main>
+
+  <!-- ===================== NAVEGAÇÃO ===================== -->
+  <nav class="tab-bar">
+    <button class="tab ativa" data-tela="tela-hoje"><span class="tab__icone">📅</span><span class="tab__texto">Hoje</span></button>
+    <button class="tab" data-tela="tela-lembretes"><span class="tab__icone">💊</span><span class="tab__texto">Remédios</span></button>
+    <button class="tab" data-tela="tela-registro"><span class="tab__icone">📊</span><span class="tab__texto">Saúde</span></button>
+    <button class="tab" data-tela="tela-painel"><span class="tab__icone">📈</span><span class="tab__texto">Painel</span></button>
+    <button class="tab" data-tela="tela-info"><span class="tab__icone">📖</span><span class="tab__texto">Info</span></button>
+  </nav>
+
+  <!-- ===================== MODAL ===================== -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__caixa">
+      <h3 id="modal-titulo">Título</h3>
+      <p class="modal-erro" id="modal-erro" hidden></p>
+      <div id="modal-corpo"></div>
+      <div class="modal__acoes">
+        <button class="btn-secundario" id="modal-cancelar">Cancelar</button>
+        <button class="btn-principal" id="modal-salvar">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
